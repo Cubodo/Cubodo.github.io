@@ -5,10 +5,11 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(({ mode }) => {
   const isProd = mode === 'production';
+  const isGithubPages = process.env.GITHUB_ACTIONS === 'true';
 
   return {
     plugins: [react(), tailwindcss()],
-    base: isProd ? '/Cubodo.github.io/' : '/',
+    base: isProd && isGithubPages ? '/Cubodo.github.io/' : '/',
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
